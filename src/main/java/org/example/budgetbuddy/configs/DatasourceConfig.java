@@ -1,4 +1,4 @@
-package org.example.budgetbuddy.config;
+package org.example.budgetbuddy.configs;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -21,16 +21,5 @@ public class DatasourceConfig {
         }
 
         return conn;
-    }
-
-    public static void closeConnection(Connection conn) {
-        if (conn != null) {
-            try {
-                conn.close();
-                System.out.println("Connection closed.");
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
     }
 }

@@ -8,14 +8,16 @@ public class ApplicationPropertiesUtils {
     private static final Properties prop = new Properties();
 
     static {
-        try (InputStream input = ApplicationPropertiesUtils.class.getClassLoader().getResourceAsStream("application.properties")) {
-            if (input == null) {
-                System.out.println("Sorry, unable to find application.properties");
-            } else {
-                prop.load(input);
-            }
-        } catch (IOException ex) {
-            ex.printStackTrace();
+        InputStream input = ApplicationPropertiesUtils.class.getClassLoader().getResourceAsStream("application.properties");
+        if (input == null) {
+            throw new RuntimeException("Sorry, unable to find application.properties");
+        }
+
+        try {
+            prop.load(input);
+            input.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
